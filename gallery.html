@@ -1,0 +1,3876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | Urban Threads</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #e63946;
+            --accent: #457b9d;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-link {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary) !important;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 10px 20px !important;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary) !important;
+        }
+        
+        .navbar {
+            padding: 20px 0;
+            background-color: white !important;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            font-size: 2.2rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Main Category Section */
+        .main-category-section {
+            padding: 100px 0 50px;
+            background-color: var(--light);
+        }
+        
+        .main-category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 30px;
+            position: relative;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .main-category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: var(--secondary);
+        }
+        
+        .main-category-card.active {
+            border: 2px solid var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .main-category-img-container {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .main-category-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .main-category-card:hover .main-category-img {
+            transform: scale(1.1);
+        }
+        
+        .main-category-content {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .main-category-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .main-category-count {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        /* Sub Category Section */
+        .sub-category-section {
+            padding: 50px 0;
+            display: none;
+        }
+        
+        .sub-category-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sub-category-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+            margin-bottom: 20px;
+            border: 2px solid transparent;
+        }
+        
+        .sub-category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+        
+        .sub-category-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .sub-category-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .sub-category-count {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Collection Display Section */
+        .collection-display {
+            padding: 50px 0;
+            display: none;
+        }
+        
+        .collection-display.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .collection-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        /* Product Card with Catalog Details */
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: visible;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+        
+        .product-img-container {
+            height: 450px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+            cursor: zoom-in;
+            border-radius: 10px 10px 0 0;
+            z-index: 2;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            border-radius: 10px 10px 0 0;
+            border: 3px solid transparent;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            z-index: 1;
+            border: 3px solid var(--secondary);
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .product-details {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .product-category {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .product-code {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .product-description {
+            color: var(--dark);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .product-sizes {
+            margin-bottom: 20px;
+        }
+        
+        .size-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        /* Product Action Icons - Fixed with higher z-index */
+        .product-action-icons {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 1;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 20; /* Increased z-index */
+        }
+
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 21; /* Higher than container */
+        }
+
+        .action-icon:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.1);
+            border-color: var(--secondary);
+        }
+
+        .action-icon.add-to-favorites.active i {
+            color: white;
+        }
+
+        .action-icon.add-to-favorites.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Cart Icon Button */
+        .btn-cart-icon {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            margin-top: auto;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cart-icon:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .product-action-buttons {
+            margin-top: auto;
+        }
+
+        /* Size Chart Section */
+        .size-chart-section {
+            padding: 50px 0;
+            background-color: var(--light);
+            display: none;
+        }
+        
+        .size-chart-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .size-chart-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        
+        .size-table-header {
+            background: linear-gradient(135deg, var(--primary), #333);
+            color: white;
+        }
+        
+        .size-table-header th {
+            border: none;
+            padding: 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        
+        .size-table-body td {
+            padding: 18px 20px;
+            vertical-align: middle;
+            border-color: rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .size-table-body tr:nth-child(even) {
+            background-color: rgba(0,0,0,0.02);
+        }
+        
+        .measurement-label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-section-title::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-description {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-info i {
+            margin-right: 12px;
+            color: var(--secondary);
+            margin-top: 3px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .social-icon:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .payment-method {
+            background: white;
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            margin-top: 50px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+        
+        .copyright a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .copyright a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Back Button */
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-bottom: 30px;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .back-btn:hover {
+            background: var(--secondary);
+        }
+        
+        /* Size Guide Note */
+        .size-guide-note {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Row and Column Layout */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .row > [class*='col-'] {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Accessories Section Styles */
+        .accessories-display {
+            padding: 50px 0;
+            display: none;
+        }
+        
+        .accessories-display.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .accessories-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        /* View Size Chart Button */
+        .view-size-chart-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .view-size-chart-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        /* Product Card Margin */
+        .product-card {
+            margin-bottom: 40px;
+        }
+        
+        /* Row Padding */
+        .row {
+            margin-left: -15px;
+            margin-right: -15px;
+        }
+        
+        .row > [class*='col-'] {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .main-category-img-container {
+                height: 250px;
+            }
+            
+            .product-img-container {
+                height: 350px;
+            }
+            
+            .product-card:hover .product-img {
+                transform: scale(1.1);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .main-category-section, .sub-category-section, .collection-display, .size-chart-section {
+                padding: 40px 0;
+            }
+            
+            .main-category-img-container {
+                height: 200px;
+            }
+            
+            .product-img-container {
+                height: 280px;
+            }
+            
+            .product-card:hover .product-img {
+                transform: scale(1.08);
+            }
+            
+            .size-table-header th, .size-table-body td {
+                padding: 12px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .product-action-icons {
+                opacity: 1;
+                flex-direction: row;
+                gap: 8px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .action-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+                border: 1.5px solid var(--secondary);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .main-category-img-container {
+                height: 180px;
+            }
+            
+            .product-img-container {
+                height: 250px;
+            }
+            
+            .product-details {
+                padding: 20px;
+            }
+            
+            .product-card:hover .product-img {
+                transform: scale(1.05);
+            }
+            
+            .btn-cart-icon {
+                padding: 10px 15px;
+                font-size: 0.85rem;
+            }
+            
+            .product-action-icons {
+                gap: 6px;
+                top: 8px;
+                right: 8px;
+            }
+            
+            .action-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand logo" href="home.html">
+                Urban<span>Threads</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="gallery.html">Collections</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex ms-lg-4 mt-3 mt-lg-0">
+                    <button class="btn btn-outline-dark me-2 px-3">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="#" class="btn btn-outline-dark px-3" onclick="showMainCategories()">
+                        Browse Collections
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Category Section -->
+    <section class="main-category-section active" id="main-categories">
+        <div class="container">
+            <h2 class="section-title text-center">Browse Collections</h2>
+            <p class="text-center mb-5">Select a main category to explore</p>
+            
+            <div class="row">
+                <!-- Men's Collection -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="main-category-card active" onclick="showSubCategories('mens')">
+                        <div class="main-category-img-container">
+                            <img src="imagess/menswear.jpeg" 
+                                 class="main-category-img" 
+                                 alt="Men's Collection">
+                        </div>
+                        <div class="main-category-content">
+                            <h4 class="main-category-title">Men's Collection</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Women's Collection -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="main-category-card" onclick="showSubCategories('womens')">
+                        <div class="main-category-img-container">
+                           <img src="imagess/womenwear.jpg" 
+                                 class="main-category-img" 
+                                 alt="Women's Collection">
+                        </div>
+                        <div class="main-category-content">
+                            <h4 class="main-category-title">Women's Collection</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessories Collection -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="main-category-card" onclick="showAccessories()">
+                        <div class="main-category-img-container">
+                             <img src="imagess/accessories.jpg"
+                                 class="main-category-img" 
+                                 alt="Accessories Collection">
+                        </div>
+                        <div class="main-category-content">
+                            <h4 class="main-category-title">Accessories</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men's Sub Categories -->
+    <section class="sub-category-section" id="mens-subcategories">
+        <div class="container">
+            <button class="back-btn" onclick="showMainCategories()">
+                <i class="fas fa-arrow-left me-2"></i>Back to Main Categories
+            </button>
+            
+            <h2 class="section-title text-center">Men's Collection</h2>
+            <p class="text-center mb-5">Select a sub-category to explore</p>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="sub-category-card" onclick="showCollection('mens-tops')">
+                        <div class="sub-category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h4 class="sub-category-title">Tops</h4>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="sub-category-card" onclick="showCollection('mens-bottoms')">
+                        <div class="sub-category-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h4 class="sub-category-title">Bottoms</h4>
+                       </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="sub-category-card" onclick="showCollection('mens-suits')">
+                        <div class="sub-category-icon">
+                            <i class="fas fa-vest"></i>
+                        </div>
+                        <h4 class="sub-category-title">Suits & Blazers</h4>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Women's Sub Categories -->
+    <section class="sub-category-section" id="womens-subcategories">
+        <div class="container">
+            <button class="back-btn" onclick="showMainCategories()">
+                <i class="fas fa-arrow-left me-2"></i>Back to Main Categories
+            </button>
+            
+            <h2 class="section-title text-center">Women's Collection</h2>
+            <p class="text-center mb-5">Select a sub-category to explore</p>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="sub-category-card" onclick="showCollection('womens-tops')">
+                        <div class="sub-category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h4 class="sub-category-title">Tops</h4>
+                        </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="sub-category-card" onclick="showCollection('womens-bottoms')">
+                        <div class="sub-category-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4 class="sub-category-title">Bottoms</h4>
+                        </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="sub-category-card" onclick="showCollection('womens-dresses')">
+                        <div class="sub-category-icon">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h4 class="sub-category-title">Dresses</h4>
+                       </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men's Tops Collection  -->
+    <section class="collection-display" id="mens-tops-collection">
+        <div class="container">
+            <button class="back-btn" onclick="showSubCategories('mens')">
+                <i class="fas fa-arrow-left me-2"></i>Back to Men's Collection
+            </button>
+            
+            <div class="collection-header">
+                <h2 class="section-title text-center">Men's Tops Collection</h2>
+                <p class="text-center">Discover premium tops for every occasion</p>
+            </div>
+            
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mt1.jpeg" 
+                                 class="product-img" 
+                                 alt="Premium Cotton Formal Shirt">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Formal Shirt</span>
+                            <h4 class="product-name">Premium Cotton Formal Shirt</h4>
+                            <div class="product-code">Code: MT-001</div>
+                            <p class="product-description">100% cotton formal shirt with slim fit, French cuffs, and premium stitching for professional settings.</p>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mt2.jpeg" 
+                                 class="product-img" 
+                                 alt="Casual Linen Shirt">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Casual Shirt</span>
+                            <h4 class="product-name">Casual Linen Shirt</h4>
+                            <div class="product-code">Code: MT-002</div>
+                            <p class="product-description">Breathable linen shirt perfect for summer casual wear with button-down collar and relaxed fit.</p>
+                            <div class="product-price">$74.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>M, L, XL, XXL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Light Blue, Brown, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mt3.jpg" 
+                                 class="product-img" 
+                                 alt="Premium Hoodie">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Hoodie</span>
+                            <h4 class="product-name">Premium Cotton Hoodie</h4>
+                            <div class="product-code">Code: MT-003</div>
+                            <p class="product-description">Warm cotton hoodie with kangaroo pocket, drawstring hood, and ribbed cuffs for maximum comfort.</p>
+                            <div class="product-price">$64.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL, XXL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige, Marroon</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mt4.jpeg" 
+                                 class="product-img" 
+                                 alt="Polo T-Shirt">
+                            <!-- Action Icon -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Polo Shirt</span>
+                            <h4 class="product-name">Classic Polo T-Shirt</h4>
+                            <div class="product-code">Code: MT-004</div>
+                            <p class="product-description">Premium pique cotton polo shirt with embroidered logo and comfortable fit for casual occasions.</p>
+                            <div class="product-price">$49.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige, Red</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mt5.jpg" 
+                                 class="product-img" 
+                                 alt="Denim Jacket">
+                            <!-- Action Icon -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Jacket</span>
+                            <h4 class="product-name">Classic Denim Jacket</h4>
+                            <div class="product-code">Code: MT-005</div>
+                            <p class="product-description">Vintage-style denim jacket with distressed finish, metal buttons, and comfortable fit.</p>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mt6.jpg" 
+                                 class="product-img" 
+                                 alt="V-Neck Sweater">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Sweater</span>
+                            <h4 class="product-name">Merino Wool V-Neck Sweater</h4>
+                            <div class="product-code">Code: MT-006</div>
+                            <p class="product-description">Soft merino wool sweater with V-neck design, perfect for layering in colder weather.</p>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mt7.jpg" 
+                                 class="product-img" 
+                                 alt="Flannel Shirt">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Flannel Shirt</span>
+                            <h4 class="product-name">Classic Checkered Flannel</h4>
+                            <div class="product-code">Code: MT-007</div>
+                            <p class="product-description">Warm and cozy flannel shirt with classic check pattern, perfect for autumn and winter casual wear.</p>
+                            <div class="product-price">$59.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Red/Black, Blue/Black, Green/Black</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8  -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mt8.jpg" 
+                                 class="product-img" 
+                                 alt="Henley Shirt">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Henley Shirt</span>
+                            <h4 class="product-name">Long Sleeve Henley Shirt</h4>
+                            <div class="product-code">Code: MT-008</div>
+                            <p class="product-description">Comfortable cotton henley shirt with three-button placket and ribbed collar for casual style.</p>
+                            <div class="product-price">$44.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Gray, Olive Green</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9  -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mt9.jpg" 
+                                 class="product-img" 
+                                 alt="Turtleneck Sweater">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Sweater</span>
+                            <h4 class="product-name">Cashmere Turtleneck Sweater</h4>
+                            <div class="product-code">Code: MT-009</div>
+                            <p class="product-description">Luxurious cashmere turtleneck sweater for cold weather with soft fabric and elegant design.</p>
+                            <div class="product-price">$129.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Charcoal Gray, Burgundy, Navy Blue</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="view-size-chart-btn" onclick="showSizeChart()">
+                    <i class="fas fa-ruler me-2"></i>View Size Chart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men's Bottoms Collection  -->
+    <section class="collection-display" id="mens-bottoms-collection">
+        <div class="container">
+            <button class="back-btn" onclick="showSubCategories('mens')">
+                <i class="fas fa-arrow-left me-2"></i>Back to Men's Collection
+            </button>
+            
+            <div class="collection-header">
+                <h2 class="section-title text-center">Men's Bottoms Collection</h2>
+                <p class="text-center">Premium bottoms for every occasion</p>
+            </div>
+            
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mb1.jpeg" 
+                                 class="product-img" 
+                                 alt="Slim Fit Denim Jeans">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Jeans</span>
+                            <h4 class="product-name">Slim Fit Denim Jeans</h4>
+                            <div class="product-code">Code: MB-001</div>
+                            <p class="product-description">Premium denim jeans with modern slim fit, comfortable stretch fabric, and durable stitching.</p>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>28, 30, 32, 34, 36</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mb2.jpg" 
+                                 class="product-img" 
+                                 alt="Formal Wool Trousers">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Formal Trousers</span>
+                            <h4 class="product-name">Formal Wool Trousers</h4>
+                            <div class="product-code">Code: MB-002</div>
+                            <p class="product-description">Wool blend trousers with perfect drape, suitable for office and formal occasions with clean lines.</p>
+                            <div class="product-price">$119.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>30, 32, 34, 36</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Brown</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mb3.jpg" 
+                                 class="product-img" 
+                                 alt="Casual Chino Pants">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Casual Pants</span>
+                            <h4 class="product-name">Casual Chino Pants</h4>
+                            <div class="product-code">Code: MB-003</div>
+                            <p class="product-description">Versatile cotton chinos with straight fit, perfect for casual and semi-formal occasions.</p>
+                            <div class="product-price">$74.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>30, 32, 34, 36, 38</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mb4.jpg" 
+                                 class="product-img" 
+                                 alt="Cargo Pants">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Cargo Pants</span>
+                            <h4 class="product-name">Military Style Cargo Pants</h4>
+                            <div class="product-code">Code: MB-004</div>
+                            <p class="product-description">Durable cotton cargo pants with multiple pockets, adjustable waist, and comfortable fit.</p>
+                            <div class="product-price">$69.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>30, 32, 34, 36</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige, Mustard Yellow</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mb5.jpg" 
+                                 class="product-img" 
+                                 alt="Tailored Shorts">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Shorts</span>
+                            <h4 class="product-name">Tailored Bermuda Shorts</h4>
+                            <div class="product-code">Code: MB-005</div>
+                            <p class="product-description">Tailored bermuda shorts made from lightweight cotton, perfect for summer casual wear.</p>
+                            <div class="product-price">$54.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>30, 32, 34, 36</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mb6.jpg" 
+                                 class="product-img" 
+                                 alt="Jogger Pants">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Joggers</span>
+                            <h4 class="product-name">Premium Cotton Jogger Pants</h4>
+                            <div class="product-code">Code: MB-006</div>
+                            <p class="product-description">Comfortable cotton jogger pants with elastic waistband and tapered fit for active lifestyle.</p>
+                            <div class="product-price">$59.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mb7.jpg" 
+                                 class="product-img" 
+                                 alt="Corduroy Pants">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Corduroy Pants</span>
+                            <h4 class="product-name">Classic Corduroy Trousers</h4>
+                            <div class="product-code">Code: MB-007</div>
+                            <p class="product-description">Soft corduroy pants with fine wales, perfect for autumn and winter casual outfits.</p>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>30, 32, 34, 36</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Brown, Olive Green, Navy Blue</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product  -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mb8.jpg" 
+                                 class="product-img" 
+                                 alt="Track Pants">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Track Pants</span>
+                            <h4 class="product-name">Athletic Track Pants</h4>
+                            <div class="product-code">Code: MB-008</div>
+                            <p class="product-description">Lightweight athletic track pants with side stripes, elastic waist, and tapered fit for sports.</p>
+                            <div class="product-price">$49.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Black/Gray, Navy/White, Black/Red</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9  -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/mb9.jpg" 
+                                 class="product-img" 
+                                 alt="Linen Pants">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Linen Pants</span>
+                            <h4 class="product-name">Breathable Linen Trousers</h4>
+                            <div class="product-code">Code: MB-009</div>
+                            <p class="product-description">Lightweight linen pants with relaxed fit, perfect for summer vacations and casual wear.</p>
+                            <div class="product-price">$69.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>30, 32, 34, 36</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Beige, White, Light Blue</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <button class="view-size-chart-btn" onclick="showSizeChart()">
+                    <i class="fas fa-ruler me-2"></i>View Size Chart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men's Suits Collection  -->
+    <section class="collection-display" id="mens-suits-collection">
+        <div class="container">
+            <button class="back-btn" onclick="showSubCategories('mens')">
+                <i class="fas fa-arrow-left me-2"></i>Back to Men's Collection
+            </button>
+            
+            <div class="collection-header">
+                <h2 class="section-title text-center">Men's Suits & Blazers</h2>
+                <p class="text-center">Elegant suits and blazers for formal occasions</p>
+            </div>
+            
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/sb1.jpeg" 
+                                 class="product-img" 
+                                 alt="Classic Navy Suit">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Business Suit</span>
+                            <h4 class="product-name">Classic Navy Business Suit</h4>
+                            <div class="product-code">Code: MS-001</div>
+                            <p class="product-description">Two-piece navy wool suit with slim fit, notch lapel, and premium lining for professional settings.</p>
+                            <div class="product-price">$299.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>38R, 40R, 42R, 44R</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/sb2.jpg" 
+                                 class="product-img" 
+                                 alt="Charcoal Gray Suit">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Wedding Suit</span>
+                            <h4 class="product-name">Charcoal Gray Wedding Suit</h4>
+                            <div class="product-code">Code: MS-002</div>
+                            <p class="product-description">Elegant charcoal gray suit with peak lapel, satin lining, perfect for weddings and formal events.</p>
+                            <div class="product-price">$349.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>38R, 40R, 42R, 44R</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/sb3.jpg" 
+                                 class="product-img" 
+                                 alt="Casual Blazer">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Casual Blazer</span>
+                            <h4 class="product-name">Linen Casual Blazer</h4>
+                            <div class="product-code">Code: MS-003</div>
+                            <p class="product-description">Lightweight linen blazer with unstructured design, perfect for smart casual occasions.</p>
+                            <div class="product-price">$149.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Navy Blue, Black, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/sb4.jpg" 
+                                 class="product-img" 
+                                 alt="Tuxedo">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Tuxedo</span>
+                            <h4 class="product-name">Black Formal Tuxedo</h4>
+                            <div class="product-code">Code: MS-004</div>
+                            <p class="product-description">Classic black tuxedo with satin lapels, matching trousers, perfect for black-tie events.</p>
+                            <div class="product-price">$399.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>38R, 40R, 42R</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/sb5.jpg" 
+                                 class="product-img" 
+                                 alt="Three-Piece Suit">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Three-Piece Suit</span>
+                            <h4 class="product-name">Gray Three-Piece Suit</h4>
+                            <div class="product-code">Code: MS-005</div>
+                            <p class="product-description">Elegant three-piece suit with waistcoat, perfect for formal business meetings and events.</p>
+                            <div class="product-price">$379.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>38R, 40R, 42R</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/sb6.jpg" 
+                                 class="product-img" 
+                                 alt="Sports Jacket">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Sports Jacket</span>
+                            <h4 class="product-name">Tweed Sports Jacket</h4>
+                            <div class="product-code">Code: MS-006</div>
+                            <p class="product-description">Classic tweed sports jacket with elbow patches, perfect for casual Fridays and weekend outings.</p>
+                            <div class="product-price">$169.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/sb7.jpeg" 
+                                 class="product-img" 
+                                 alt="Double Breasted Suit">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Double Breasted Suit</span>
+                            <h4 class="product-name">Navy Double Breasted Suit</h4>
+                            <div class="product-code">Code: MS-007</div>
+                            <p class="product-description">Elegant double breasted suit with peak lapels and luxurious wool fabric for special occasions.</p>
+                            <div class="product-price">$389.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>40R, 42R, 44R</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/sb8.png" 
+                                 class="product-img" 
+                                 alt="Velvet Blazer">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Evening Blazer</span>
+                            <h4 class="product-name">Burgundy Velvet Blazer</h4>
+                            <div class="product-code">Code: MS-008</div>
+                            <p class="product-description">Luxurious velvet blazer perfect for evening events and holiday parties with elegant sheen.</p>
+                            <div class="product-price">$199.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9  -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/sb9.jpg" 
+                                 class="product-img" 
+                                 alt="Light Gray Suit">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Summer Suit</span>
+                            <h4 class="product-name">Light Gray Summer Suit</h4>
+                            <div class="product-code">Code: MS-009</div>
+                            <p class="product-description">Lightweight wool suit in light gray color, perfect for summer weddings and daytime events.</p>
+                            <div class="product-price">$329.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>38R, 40R, 42R</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <button class="view-size-chart-btn" onclick="showSizeChart()">
+                    <i class="fas fa-ruler me-2"></i>View Size Chart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Women's Tops Collection  -->
+    <section class="collection-display" id="womens-tops-collection">
+        <div class="container">
+            <button class="back-btn" onclick="showSubCategories('womens')">
+                <i class="fas fa-arrow-left me-2"></i>Back to Women's Collection
+            </button>
+            
+            <div class="collection-header">
+                <h2 class="section-title text-center">Women's Tops Collection</h2>
+                <p class="text-center">Elegant tops for every occasion</p>
+            </div>
+            
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wt1.jpg" 
+                                 class="product-img" 
+                                 alt="Silk Blend Blouse">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Blouse</span>
+                            <h4 class="product-name">Silk Blend Blouse</h4>
+                            <div class="product-code">Code: WT-001</div>
+                            <p class="product-description">Elegant silk blend blouse with delicate button details, flowing sleeves, and comfortable fit.</p>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                 <span>XS, S, M, L</span>
+                                 <span class="size-label">Available Colours:</span>
+                                <span>Rose Pink, Blue, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wt2.jpg" 
+                                 class="product-img" 
+                                 alt="Casual Cotton Top">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Casual Top</span>
+                            <h4 class="product-name">Casual Cotton Top</h4>
+                            <div class="product-code">Code: WT-002</div>
+                            <p class="product-description">Soft cotton top with round neckline, relaxed fit, and breathable fabric for everyday comfort.</p>
+                            <div class="product-price">$39.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L, XL</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Rose Pink, Black, Beige, Deep Red</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wt3.jpg" 
+                                 class="product-img" 
+                                 alt="Knit Sweater">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Sweater</span>
+                            <h4 class="product-name">Knit Wool Sweater</h4>
+                            <div class="product-code">Code: WT-003</div>
+                            <p class="product-description">Warm knit wool sweater with ribbed cuffs and hem, perfect for winter season and cold weather.</p>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span> Pink, Blue, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wt4.jpg" 
+                                 class="product-img" 
+                                 alt="Wrap Top">
+                            <!-- Action Icons - Now Always Visible -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Wrap Top</span>
+                            <h4 class="product-name">Floral Print Wrap Top</h4>
+                            <div class="product-code">Code: WT-004</div>
+                            <p class="product-description">Beautiful floral print wrap top with adjustable tie waist and flowing sleeves for feminine style.</p>
+                            <div class="product-price">$59.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wt5.jpg" 
+                                 class="product-img" 
+                                 alt="Off-Shoulder Top">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Party Top</span>
+                            <h4 class="product-name">Off-Shoulder Party Top</h4>
+                            <div class="product-code">Code: WT-005</div>
+                            <p class="product-description">Stylish off-shoulder top with ruffled sleeves, perfect for parties and special occasions.</p>
+                            <div class="product-price">$69.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Deep Red, NavyBlue, Black</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wt6.jpg" 
+                                 class="product-img" 
+                                 alt="Denim Jacket">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Jacket</span>
+                            <h4 class="product-name">Women's Denim Jacket</h4>
+                            <div class="product-code">Code: WT-006</div>
+                            <p class="product-description">Classic denim jacket with distressed finish and comfortable fit, perfect for layering.</p>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wt7.jpg" 
+                                 class="product-img" 
+                                 alt="Cashmere Sweater">
+                            <!-- Action Icons -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Cashmere</span>
+                            <h4 class="product-name">Luxury Cashmere Sweater</h4>
+                            <div class="product-code">Code: WT-007</div>
+                            <p class="product-description">Ultra-soft cashmere sweater with crew neck, perfect for luxury comfort and timeless style.</p>
+                            <div class="product-price">$149.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Cream, Gray, Light Blue</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wt8.jpg" 
+                                 class="product-img" 
+                                 alt="Peplum Top">
+                            <!-- Action Icons  -->
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Peplum Top</span>
+                            <h4 class="product-name">Ruffled Peplum Blouse</h4>
+                            <div class="product-code">Code: WT-008</div>
+                            <p class="product-description">Elegant peplum top with ruffled hem, creating a flattering silhouette for special occasions.</p>
+                            <div class="product-price">$69.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>White, Black, Navy Blue</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9 (New) -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wt9.jpg" 
+                                 class="product-img" 
+                                 alt="Bodysuit">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Bodysuit</span>
+                            <h4 class="product-name">Lace Trim suit</h4>
+                            <div class="product-code">Code: WT-009</div>
+                            <p class="product-description">Fitted bodysuit with delicate lace trim and snap button closure, perfect for pairing with skirts or pants.</p>
+                            <div class="product-price">$54.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Black, Nude, Burgundy</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="view-size-chart-btn" onclick="showSizeChart()">
+                    <i class="fas fa-ruler me-2"></i>View Size Chart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Women's Bottoms Collection (Now 9 Products) -->
+    <section class="collection-display" id="womens-bottoms-collection">
+        <div class="container">
+            <button class="back-btn" onclick="showSubCategories('womens')">
+                <i class="fas fa-arrow-left me-2"></i>Back to Women's Collection
+            </button>
+            
+            <div class="collection-header">
+                <h2 class="section-title text-center">Women's Bottoms Collection</h2>
+                <p class="text-center">Stylish bottoms for every occasion</p>
+            </div>
+            
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wb1.jpg" 
+                                 class="product-img" 
+                                 alt="Skinny Jeans">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Jeans</span>
+                            <h4 class="product-name">High-Waist Skinny Jeans</h4>
+                            <div class="product-code">Code: WB-001</div>
+                            <p class="product-description">Comfortable high-waist skinny jeans with stretch fabric and perfect fit for everyday wear.</p>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>24, 26, 28, 30, 32</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Blue, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wb2.jpg" 
+                                 class="product-img" 
+                                 alt="Tailored Trousers">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Trousers</span>
+                            <h4 class="product-name">Tailored Wide-Leg Trousers</h4>
+                            <div class="product-code">Code: WB-002</div>
+                            <p class="product-description">Elegant wide-leg trousers with high waist and flowing silhouette, perfect for office wear.</p>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Black, Blue, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wb3.jpg" 
+                                 class="product-img" 
+                                 alt="Leather Pants">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Leather Pants</span>
+                            <h4 class="product-name">Faux Leather Leggings</h4>
+                            <div class="product-code">Code: WB-003</div>
+                            <p class="product-description">High-quality faux leather leggings with comfortable waistband and perfect stretch fit.</p>
+                            <div class="product-price">$69.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Brown, Blue, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wb4.jpg" 
+                                 class="product-img" 
+                                 alt="Culottes">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Culottes</span>
+                            <h4 class="product-name">Linen Blend Culottes</h4>
+                            <div class="product-code">Code: WB-004</div>
+                            <p class="product-description">Breathable linen culottes with wide leg and comfortable waistband for summer days.</p>
+                            <div class="product-price">$64.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span> Blue, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wb5.jpg" 
+                                 class="product-img" 
+                                 alt="Jogger Pants">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Joggers</span>
+                            <h4 class="product-name">Premium Cotton Jogger Pants</h4>
+                            <div class="product-code">Code: WB-005</div>
+                            <p class="product-description">Comfortable cotton jogger pants with elastic waist and tapered fit for casual wear.</p>
+                            <div class="product-price">$54.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Brown, Blue, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wb6.jpeg" 
+                                 class="product-img" 
+                                 alt="Shorts">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Shorts</span>
+                            <h4 class="product-name">High-Waist Denim Shorts</h4>
+                            <div class="product-code">Code: WB-006</div>
+                            <p class="product-description">Classic high-waist denim shorts with distressed finish, perfect for summer casual outfits.</p>
+                            <div class="product-price">$49.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>24, 26, 28, 30</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7  -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wb7.jpg" 
+                                 class="product-img" 
+                                 alt="Pleated Skirt">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Skirt</span>
+                            <h4 class="product-name">Mid-Length Pleated Skirt</h4>
+                            <div class="product-code">Code: WB-007</div>
+                            <p class="product-description">Elegant pleated skirt in mid-length with comfortable waistband, perfect for office or casual wear.</p>
+                            <div class="product-price">$59.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Black, Navy Blue, Gray</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8  -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wb8.jpg" 
+                                 class="product-img" 
+                                 alt="Paperbag Waist Pants">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Paperbag Pants</span>
+                            <h4 class="product-name">High-Waist Paperbag Pants</h4>
+                            <div class="product-code">Code: WB-008</div>
+                            <p class="product-description">Trendy paperbag waist pants with adjustable tie belt and wide leg silhouette.</p>
+                            <div class="product-price">$74.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Beige, Olive Green, Rust</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wb9.jpg" 
+                                 class="product-img" 
+                                 alt="Yoga Pants">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Yoga Pants</span>
+                            <h4 class="product-name">High-Waist Yoga Pants</h4>
+                            <div class="product-code">Code: WB-009</div>
+                            <p class="product-description">Comfortable yoga pants with high waistband and moisture-wicking fabric for active lifestyle.</p>
+                            <div class="product-price">$49.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Black, Gray, Navy Blue</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="view-size-chart-btn" onclick="showSizeChart()">
+                    <i class="fas fa-ruler me-2"></i>View Size Chart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Women's Dresses Collection (Now 9 Products) -->
+    <section class="collection-display" id="womens-dresses-collection">
+        <div class="container">
+            <button class="back-btn" onclick="showSubCategories('womens')">
+                <i class="fas fa-arrow-left me-2"></i>Back to Women's Collection
+            </button>
+            
+            <div class="collection-header">
+                <h2 class="section-title text-center">Women's Dresses Collection</h2>
+                <p class="text-center">Beautiful dresses for every occasion</p>
+            </div>
+            
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wd1.jpg" 
+                                 class="product-img" 
+                                 alt="Summer Floral Dress">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Summer Dress</span>
+                            <h4 class="product-name">Summer Floral Dress</h4>
+                            <div class="product-code">Code: WD-001</div>
+                            <p class="product-description">Lightweight floral dress with breathable fabric, flowy silhouette, and beautiful summer patterns.</p>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wd2.jpeg" 
+                                 class="product-img" 
+                                 alt="Elegant Evening Gown">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Evening Gown</span>
+                            <h4 class="product-name">Elegant Evening Gown</h4>
+                            <div class="product-code">Code: WD-002</div>
+                            <p class="product-description">Floor-length gown with intricate beadwork, flowing train, and elegant silhouette for special occasions.</p>
+                            <div class="product-price">$249.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Blue, Black</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wd3.jpeg" 
+                                 class="product-img" 
+                                 alt="Casual Shift Dress">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Casual Dress</span>
+                            <h4 class="product-name">Casual Shift Dress</h4>
+                            <div class="product-code">Code: WD-003</div>
+                            <p class="product-description">Comfortable shift dress with clean lines, versatile design perfect for everyday wear and office settings.</p>
+                            <div class="product-price">$69.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wd4.jpg" 
+                                 class="product-img" 
+                                 alt="Wrap Dress">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Wrap Dress</span>
+                            <h4 class="product-name">Classic Wrap Dress</h4>
+                            <div class="product-code">Code: WD-004</div>
+                            <p class="product-description">Timeless wrap dress with flattering V-neck and adjustable tie waist for a perfect fit.</p>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Rose Pink, Blue, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wd5.jpeg" 
+                                 class="product-img" 
+                                 alt="Cocktail Dress">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Cocktail Dress</span>
+                            <h4 class="product-name">Little Black Cocktail Dress</h4>
+                            <div class="product-code">Code: WD-005</div>
+                            <p class="product-description">Classic little black dress with lace detailing, perfect for cocktail parties and evening events.</p>
+                            <div class="product-price">$119.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wd6.jpeg" 
+                                 class="product-img" 
+                                 alt="Maxi Dress">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Maxi Dress</span>
+                            <h4 class="product-name">Bohemian Maxi Dress</h4>
+                            <div class="product-code">Code: WD-006</div>
+                            <p class="product-description">Flowy bohemian maxi dress with ethnic print, perfect for summer festivals and beach vacations.</p>
+                            <div class="product-price">$94.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7  -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wd7.jpg" 
+                                 class="product-img" 
+                                 alt="Bodycon Dress">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Bodycon Dress</span>
+                            <h4 class="product-name">Fitted Bodycon Dress</h4>
+                            <div class="product-code">Code: WD-007</div>
+                            <p class="product-description">Form-fitting bodycon dress with stretch fabric, perfect for parties and night out occasions.</p>
+                            <div class="product-price">$69.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Black, Red, Navy Blue</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wd8.jpg" 
+                                 class="product-img" 
+                                 alt="Midi Dress">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Midi Dress</span>
+                            <h4 class="product-name">Elegant Silk Midi Dress</h4>
+                            <div class="product-code">Code: WD-008</div>
+                            <p class="product-description">Luxurious silk midi dress with delicate straps and flowing silhouette for special occasions.</p>
+                            <div class="product-price">$159.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Champagne, Blush Pink, Navy Blue</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9  -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/wd9.jpg" 
+                                 class="product-img" 
+                                 alt="Shirt Dress">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Shirt Dress</span>
+                            <h4 class="product-name">Classic Denim Shirt Dress</h4>
+                            <div class="product-code">Code: WD-009</div>
+                            <p class="product-description">Versatile denim shirt dress with button front and belt for adjustable fit, perfect for casual outings.</p>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>XS, S, M, L</span>
+                                <span class="size-label">Available Colours:</span>
+                                <span>Light Blue, Dark Blue, Black</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="view-size-chart-btn" onclick="showSizeChart()">
+                    <i class="fas fa-ruler me-2"></i>View Size Chart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Collection -->
+    <section class="collection-display accessories-display" id="accessories-collection">
+        <div class="container">
+            <button class="back-btn" onclick="showMainCategories()">
+                <i class="fas fa-arrow-left me-2"></i>Back to Main Categories
+            </button>
+            
+            <div class="accessories-header">
+                <h2 class="section-title text-center">Accessories Collection</h2>
+                <p class="text-center">Complete your look with our premium accessories</p>
+            </div>
+            
+            <div class="row">
+                <!-- Accessory 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/acc1.jpg" 
+                                 class="product-img" 
+                                 alt="Leather Handbag">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Handbag</span>
+                            <h4 class="product-name">Premium Leather Handbag</h4>
+                            <div class="product-code">Code: AC-001</div>
+                            <p class="product-description">Genuine leather handbag with multiple compartments, adjustable strap, and elegant design for everyday use.</p>
+                            <div class="product-price">$159.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Colors:</span>
+                                <span>Black, Brown, Tan</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/acc2.jpg" 
+                                 class="product-img" 
+                                 alt="Designer Sunglasses">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Sunglasses</span>
+                            <h4 class="product-name">Designer Polarized Sunglasses</h4>
+                            <div class="product-code">Code: AC-002</div>
+                            <p class="product-description">UV-protected polarized sunglasses with designer frames, perfect for style and sun protection.</p>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Colors:</span>
+                                <span>Black, Gold, Silver</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/acc3.jpg" 
+                                 class="product-img" 
+                                 alt="Silver Necklace Set">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Jewelry</span>
+                            <h4 class="product-name">Silver Necklace Set</h4>
+                            <div class="product-code">Code: AC-003</div>
+                            <p class="product-description">Elegant sterling silver necklace with matching earrings, perfect for special occasions and daily wear.</p>
+                            <div class="product-price">$129.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Options:</span>
+                                <span>Complete Set</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/acc4.jpeg" 
+                                 class="product-img" 
+                                 alt="Leather Belt">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Belt</span>
+                            <h4 class="product-name">Genuine Leather Belt</h4>
+                            <div class="product-code">Code: AC-004</div>
+                            <p class="product-description">High-quality genuine leather belt with polished buckle, available in various widths and colors.</p>
+                            <div class="product-price">$49.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L, XL</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/acc5.jpg" 
+                                 class="product-img" 
+                                 alt="Wrist Watch">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Watch</span>
+                            <h4 class="product-name">Classic Leather Strap Watch</h4>
+                            <div class="product-code">Code: AC-005</div>
+                            <p class="product-description">Elegant watch with genuine leather strap, water-resistant design, and quartz movement.</p>
+                            <div class="product-price">$149.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Colors:</span>
+                                <span>Black, Brown, Blue</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/acc6.jpg" 
+                                 class="product-img" 
+                                 alt="Scarf">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Scarf</span>
+                            <h4 class="product-name">Cashmere Blend Scarf</h4>
+                            <div class="product-code">Code: AC-006</div>
+                            <p class="product-description">Luxurious cashmere blend scarf with elegant pattern, perfect for winter seasons and style accents.</p>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Colors:</span>
+                                <span>Red, Blue, Gray, Beige</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 7 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/acc7.jpg" 
+                                 class="product-img" 
+                                 alt="Leather Wallet">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Wallet</span>
+                            <h4 class="product-name">Premium Leather Bifold Wallet</h4>
+                            <div class="product-code">Code: AC-007</div>
+                            <p class="product-description">Slim leather bifold wallet with multiple card slots, RFID protection, and coin pocket for everyday use.</p>
+                            <div class="product-price">$59.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Colors:</span>
+                                <span>Black, Brown, Burgundy</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 8 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/acc8.jpg" 
+                                 class="product-img" 
+                                 alt="Fashion Hat">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Hat</span>
+                            <h4 class="product-name">Wool Fedora Fashion Hat</h4>
+                            <div class="product-code">Code: AC-008</div>
+                            <p class="product-description">Classic wool fedora hat with wide brim, perfect for adding a stylish touch to any outfit for all seasons.</p>
+                            <div class="product-price">$44.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Sizes:</span>
+                                <span>S, M, L</span>
+                                <span class="size-label">Available Colors:</span>
+                                <span>Black, Gray, Brown</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 9 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="imagess/acc9.jpeg" 
+                                 class="product-img" 
+                                 alt="Evening Clutch">
+                            <div class="product-action-icons">
+                                <button class="action-icon add-to-favorites" title="Add to Favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-icon quick-view" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">Clutch</span>
+                            <h4 class="product-name">Evening Sequin Clutch Bag</h4>
+                            <div class="product-code">Code: AC-009</div>
+                            <p class="product-description">Elegant sequin clutch with detachable chain strap, perfect for parties, weddings, and special occasions.</p>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-sizes">
+                                <span class="size-label">Available Colors:</span>
+                                <span>Gold, Silver, Rose Gold, Black</span>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button class="btn-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Size Chart Section -->
+    <section class="size-chart-section" id="size-chart">
+        <div class="container">
+            <button class="back-btn" onclick="goBackToCollection()">
+                <i class="fas fa-arrow-left me-2"></i>Back to Collection
+            </button>
+            
+            <h2 class="section-title text-center">Size Chart</h2>
+            <p class="text-center mb-5">Use this chart to find your perfect fit</p>
+            
+            <!-- Women's Size Chart Table -->
+            <h3 class="mb-4">Women's Size Chart</h3>
+            <div class="size-chart-table">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="size-table-header">
+                            <tr>
+                                <th>Size</th>
+                                <th>XS</th>
+                                <th>S</th>
+                                <th>M</th>
+                                <th>L</th>
+                                <th>XL</th>
+                                <th>XXL</th>
+                            </tr>
+                        </thead>
+                        <tbody class="size-table-body">
+                            <tr>
+                                <td class="measurement-label">US Size</td>
+                                <td>0-2</td>
+                                <td>4-6</td>
+                                <td>8-10</td>
+                                <td>12-14</td>
+                                <td>16-18</td>
+                                <td>20-22</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">UK Size</td>
+                                <td>4</td>
+                                <td>6-8</td>
+                                <td>10-12</td>
+                                <td>14-16</td>
+                                <td>18-20</td>
+                                <td>22-24</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">EU Size</td>
+                                <td>32</td>
+                                <td>34-36</td>
+                                <td>38-40</td>
+                                <td>42-44</td>
+                                <td>46-48</td>
+                                <td>50-52</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">Bust (in)</td>
+                                <td>32-33</td>
+                                <td>34-35</td>
+                                <td>36-37</td>
+                                <td>38-39</td>
+                                <td>40-41</td>
+                                <td>42-43</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">Waist (in)</td>
+                                <td>24-25</td>
+                                <td>26-27</td>
+                                <td>28-29</td>
+                                <td>30-31</td>
+                                <td>32-33</td>
+                                <td>34-35</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">Hip (in)</td>
+                                <td>34-35</td>
+                                <td>36-37</td>
+                                <td>38-39</td>
+                                <td>40-41</td>
+                                <td>42-43</td>
+                                <td>44-45</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Men's Size Chart Table -->
+            <h3 class="mb-4 mt-5">Men's Size Chart</h3>
+            <div class="size-chart-table">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="size-table-header">
+                            <tr>
+                                <th>Size</th>
+                                <th>S</th>
+                                <th>M</th>
+                                <th>L</th>
+                                <th>XL</th>
+                                <th>XXL</th>
+                                <th>XXXL</th>
+                            </tr>
+                        </thead>
+                        <tbody class="size-table-body">
+                            <tr>
+                                <td class="measurement-label">US Size</td>
+                                <td>34-36</td>
+                                <td>38-40</td>
+                                <td>42-44</td>
+                                <td>46-48</td>
+                                <td>50-52</td>
+                                <td>54-56</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">UK Size</td>
+                                <td>34-36</td>
+                                <td>38-40</td>
+                                <td>42-44</td>
+                                <td>46-48</td>
+                                <td>50-52</td>
+                                <td>54-56</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">EU Size</td>
+                                <td>44-46</td>
+                                <td>48-50</td>
+                                <td>52-54</td>
+                                <td>56-58</td>
+                                <td>60-62</td>
+                                <td>64-66</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">Chest (in)</td>
+                                <td>34-36</td>
+                                <td>38-40</td>
+                                <td>42-44</td>
+                                <td>46-48</td>
+                                <td>50-52</td>
+                                <td>54-56</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">Waist (in)</td>
+                                <td>28-30</td>
+                                <td>32-34</td>
+                                <td>36-38</td>
+                                <td>40-42</td>
+                                <td>44-46</td>
+                                <td>48-50</td>
+                            </tr>
+                            <tr>
+                                <td class="measurement-label">Inseam (in)</td>
+                                <td>30</td>
+                                <td>32</td>
+                                <td>34</td>
+                                <td>34</td>
+                                <td>34</td>
+                                <td>34</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="size-guide-note mt-4">
+                <p><strong>How to Measure:</strong></p>
+                <ul class="mb-0">
+                    <li><strong>Bust/Chest:</strong> Measure around the fullest part of your chest, keeping the tape level</li>
+                    <li><strong>Waist:</strong> Measure around the natural waistline, where your body bends</li>
+                    <li><strong>Hip:</strong> Measure around the fullest part of your hips</li>
+                    <li><strong>Inseam:</strong> Measure from the crotch to the bottom of the ankle</li>
+                </ul>
+                <p class="mt-3 mb-0"><strong>Note:</strong> All measurements are in inches. If between sizes, we recommend sizing up for comfort.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <h4 class="footer-section-title">Urban Threads</h4>
+                    <p class="footer-description">Modern fashion clothing store offering premium quality apparel for men and women. Find your perfect style with us.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2">
+                    <h4 class="footer-section-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallery.html">Collections</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h4 class="footer-section-title">Store Information</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Main Street, Kegalle, Sri Lanka</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+94 77 88 65 456</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@urbanthreads.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Sat: 10:00 AM - 8:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h4 class="footer-section-title">Payment Methods</h4>
+                    <div class="payment-methods">
+                        <span class="payment-method">VISA</span>
+                        <span class="payment-method">MASTERCARD</span>
+                        <span class="payment-method">AMEX</span>
+                        <span class="payment-method">PAYPAL</span>
+                    </div>
+                    <p class="footer-description mt-3">Secure payment processing with 256-bit encryption.</p>
+                    <p class="footer-description">Free shipping on orders over 10,000LKR</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p>&copy; 2023 Urban Threads. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p>Designed by 𝗞𝗗/𝗗𝗜𝗖𝗧/𝗢𝗧𝗛𝗠/51/60</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <p class="mt-3">
+                            <a href="#">Privacy Policy</a> | 
+                            <a href="#">Terms of Service</a> | 
+                            <a href="#">Cookie Policy</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Track the last collection viewed
+        let lastCollection = null;
+        
+        // Navigation functions
+        function showMainCategories() {
+            hideAllSections();
+            document.getElementById('main-categories').classList.add('active');
+            updateActiveCards('main-categories');
+        }
+        
+        function showSubCategories(category) {
+            hideAllSections();
+            document.getElementById(`${category}-subcategories`).classList.add('active');
+            updateActiveCards(`${category}-subcategories`);
+        }
+        
+        function showAccessories() {
+            hideAllSections();
+            document.getElementById('accessories-collection').classList.add('active');
+            updateActiveCards('accessories');
+            lastCollection = 'accessories-collection';
+        }
+        
+        function showCollection(collectionId) {
+            hideAllSections();
+            document.getElementById(`${collectionId}-collection`).classList.add('active');
+            updateActiveCards(collectionId);
+            lastCollection = `${collectionId}-collection`;
+        }
+        
+        function showSizeChart() {
+            hideAllSections();
+            document.getElementById('size-chart').classList.add('active');
+        }
+        
+        function goBackToCollection() {
+            if (lastCollection) {
+                hideAllSections();
+                document.getElementById(lastCollection).classList.add('active');
+                updateActiveCards(lastCollection.replace('-collection', ''));
+            } else {
+                showMainCategories();
+            }
+        }
+        
+        function hideAllSections() {
+            // Hide all sections
+            const sections = document.querySelectorAll('.main-category-section, .sub-category-section, .collection-display, .accessories-display, .size-chart-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+        
+        function updateActiveCards(sectionId) {
+            // Remove active class from all cards
+            const allCards = document.querySelectorAll('.main-category-card, .sub-category-card');
+            allCards.forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Add active class based on current section
+            if (sectionId === 'mens-subcategories') {
+                document.querySelector('.main-category-card[onclick="showSubCategories(\'mens\')"]').classList.add('active');
+            } else if (sectionId === 'womens-subcategories') {
+                document.querySelector('.main-category-card[onclick="showSubCategories(\'womens\')"]').classList.add('active');
+            } else if (sectionId === 'accessories') {
+                document.querySelector('.main-category-card[onclick="showAccessories()"]').classList.add('active');
+            }
+        }
+        
+        // Search button functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchButton = document.querySelector('.btn-outline-dark.me-2');
+            searchButton.addEventListener('click', function() {
+                const searchQuery = prompt('Search our collections:');
+               
+            });
+            
+            // Initialize main categories
+            showMainCategories();
+            
+            //  action icons - visible and clickable
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                // Ensure action icons container has high z-index
+                const actionIcons = card.querySelector('.product-action-icons');
+                if (actionIcons) {
+                    actionIcons.style.zIndex = '20';
+                }
+                
+                // Ensure action icons themselves have higher z-index
+                const actionIconButtons = card.querySelectorAll('.action-icon');
+                actionIconButtons.forEach(icon => {
+                    icon.style.zIndex = '21';
+                });
+            });
+            
+            // Add to cart functionality - with event delegation
+            document.addEventListener('click', function(e) {
+                // Add to cart button
+                if (e.target.closest('.btn-cart-icon')) {
+                    e.preventDefault();
+                    const button = e.target.closest('.btn-cart-icon');
+                    const productCard = button.closest('.product-card');
+                    const productName = productCard.querySelector('.product-name').textContent;
+                    const productPrice = productCard.querySelector('.product-price').textContent;
+                    
+                    // Add animation to cart button
+                    const originalContent = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    button.style.backgroundColor = 'var(--secondary)';
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalContent;
+                        button.style.backgroundColor = '';
+                    }, 1500);
+                    
+                    alert(`Added to cart: ${productName} - ${productPrice}`);
+                }
+                
+                // Add to favorites functionality
+                if (e.target.closest('.add-to-favorites')) {
+                    e.preventDefault();
+                    const button = e.target.closest('.add-to-favorites');
+                    const icon = button.querySelector('i');
+                    const productCard = button.closest('.product-card');
+                    const productName = productCard.querySelector('.product-name').textContent;
+                    
+                    if (icon.classList.contains('far')) {
+                        // Add to favorites
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        button.classList.add('active');
+                        button.style.backgroundColor = 'var(--secondary)';
+                        button.style.color = 'white';
+                        
+                        alert(`Added to favorites: ${productName}`);
+                    } else {
+                        // Remove from favorites
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        button.classList.remove('active');
+                        button.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                        button.style.color = 'var(--secondary)';
+                    }
+                }
+                
+                // Quick view functionality
+                if (e.target.closest('.quick-view')) {
+                    e.preventDefault();
+                    const button = e.target.closest('.quick-view');
+                    const productCard = button.closest('.product-card');
+                    const productName = productCard.querySelector('.product-name').textContent;
+                    const productPrice = productCard.querySelector('.product-price').textContent;
+                    const productDescription = productCard.querySelector('.product-description').textContent;
+                    
+                    alert(`Quick View: ${productName}\nPrice: ${productPrice}\n\n${productDescription}`);
+                }
+            });
+            
+            // Initialize hover effects for all cards
+            const allCards = document.querySelectorAll('.main-category-card, .sub-category-card, .product-card');
+            allCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = this.classList.contains('main-category-card') || this.classList.contains('sub-category-card') 
+                        ? 'translateY(-10px)' 
+                        : 'translateY(-15px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.transform = 'translateY(0)';
+                    } else {
+                        this.style.transform = this.classList.contains('main-category-card') || this.classList.contains('sub-category-card')
+                            ? 'translateY(-5px)'
+                            : 'translateY(0)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

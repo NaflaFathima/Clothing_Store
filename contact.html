@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Urban Threads</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #e63946;
+            --accent: #457b9d;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-link {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary) !important;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 10px 20px !important;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary) !important;
+        }
+        
+        .navbar {
+            padding: 20px 0;
+            background-color: white !important;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        /* Page Header - SAME SIZE AS ABOUT PAGE */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 150px 0 100px;
+            position: relative;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            font-size: 2.2rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Contact Content */
+        .contact-section {
+            padding: 100px 0;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-control-custom {
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 0.25rem rgba(230, 57, 70, 0.25);
+            background-color: white;
+        }
+        
+        .form-check-label {
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        /* Contact Methods Section */
+        .contact-methods {
+            background-color: var(--light);
+            padding: 80px 0;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(230, 57, 70, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 28px;
+            color: var(--secondary);
+        }
+        
+        /* Button Styles */
+        .btn-primary-custom {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3);
+        }
+        
+        .btn-secondary-custom {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary-custom:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Store Info */
+        .store-info {
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .store-info h4 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0,0,0,0.05);
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .info-item i {
+            color: var(--secondary);
+            margin-right: 15px;
+            margin-top: 5px;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-section-title::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-description {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-info i {
+            margin-right: 12px;
+            color: var(--secondary);
+            margin-top: 3px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .social-icon:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .payment-method {
+            background: white;
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            margin-top: 50px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+        
+        .copyright a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .copyright a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+            }
+            
+            .timeline-year {
+                margin-bottom: 20px;
+                align-self: flex-start;
+            }
+            
+            .timeline-content {
+                margin: 0;
+                width: 100%;
+            }
+            
+            .team-img {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .timeline-year {
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+            
+            .timeline-content {
+                padding: 30px 25px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 120px 0 80px;
+                background-attachment: scroll;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .btn-primary-custom, .btn-secondary-custom {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            
+            .vm-card {
+                padding: 30px 20px;
+            }
+            
+            .team-img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand logo" href="home.html">
+                Urban<span>Threads</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Collections</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex ms-lg-4 mt-3 mt-lg-0">
+                    <button class="btn btn-outline-dark me-2 px-3">
+                        Search
+                    </button>
+                    <a href="gallery.html" class="btn btn-outline-dark px-3">
+                        Shop Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header - Same as About Page -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1>Get In Touch</h1>
+                    <p>We're here to help! Reach out to us with any questions, feedback, or inquiries about our collections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <h2 class="section-title text-center mb-4">Send Us a Message</h2>
+                        <p class="text-center mb-5" style="max-width: 700px; margin: 0 auto 30px;">Fill out the form below and we'll get back to you as soon as possible.</p>
+                        
+                        <form id="contactForm">
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-4 mb-md-0">
+                                    <label for="customerName" class="form-label">Customer Name *</label>
+                                    <input type="text" class="form-control form-control-custom" id="customerName" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="customerEmail" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control form-control-custom" id="customerEmail" placeholder="Enter your email address" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="inquirySubject" class="form-label">Subject *</label>
+                                    <input type="text" class="form-control form-control-custom" id="inquirySubject" placeholder="What is this regarding?" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="inquiryPurpose" class="form-label">Purpose of Inquiry *</label>
+                                <select class="form-select form-control-custom" id="inquiryPurpose" required>
+                                    <option value="" disabled selected>Select the purpose of your inquiry</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Order Status">Order Status</option>
+                                    <option value="Product Inquiry">Product Inquiry</option>
+                                    <option value="Feedback/Suggestions">Feedback/Suggestions</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea class="form-control form-control-custom" id="message" rows="6" placeholder="Please provide details about your inquiry..." required></textarea>
+                            </div>
+                            
+                            <div class="mb-5">
+                                <label class="form-label">Preferred Contact Method(s)</label>
+                                <p class="text-muted small mb-3">Select all that apply (multiple selections allowed)</p>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="contactEmail" name="contactMethod" value="Email">
+                                    <label class="form-check-label" for="contactEmail">
+                                        Email
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="contactText" name="contactMethod" value="Text">
+                                    <label class="form-check-label" for="contactText">
+                                        Text Message (SMS)
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-center gap-3">
+                                <button type="reset" class="btn btn-secondary-custom px-4">Reset Form</button>
+                                <button type="submit" class="btn btn-primary-custom px-4">Submit Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="contact-methods">
+        <div class="container">
+            <h2 class="section-title text-center">Other Ways to Reach Us</h2>
+            <p class="text-center mb-5" style="max-width: 700px; margin: 0 auto 50px;">We're available through multiple channels to assist you with your fashion needs.</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h4>Call Us</h4>
+                        <p>Speak directly with our customer service team during business hours.</p>
+                        <p class="fw-bold mt-3">+94 77 88 65 456</p>
+                        <p class="text-muted small">Mon-Sat: 10:00 AM - 8:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email Us</h4>
+                        <p>Send us an email and we'll respond within 24 hours on business days.</p>
+                        <p class="fw-bold mt-3">info@urbanthreads.com</p>
+                        <p class="text-muted small">For general inquiries</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h4>Visit Our Store</h4>
+                        <p>Experience our collections in person at our flagship location.</p>
+                        <p class="fw-bold mt-3">Main Street, Kegalle</p>
+                        <p class="text-muted small">Sri Lanka</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <h4 class="footer-section-title">Urban Threads</h4>
+                    <p class="footer-description">Modern fashion clothing store offering premium quality apparel for men and women. Find your perfect style with us.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">F</a>
+                        <a href="#" class="social-icon">T</a>
+                        <a href="#" class="social-icon">I</a>
+                        <a href="#" class="social-icon">P</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2">
+                    <h4 class="footer-section-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallery.html">Collections</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h4 class="footer-section-title">Store Information</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Main Street, Kegalle, Sri Lanka</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+94 77 88 65 456</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@urbanthreads.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Sat: 10:00 AM - 8:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h4 class="footer-section-title">Payment Methods</h4>
+                    <div class="payment-methods">
+                        <span class="payment-method">VISA</span>
+                        <span class="payment-method">MASTERCARD</span>
+                        <span class="payment-method">AMEX</span>
+                        <span class="payment-method">PAYPAL</span>
+                    </div>
+                    <p class="footer-description mt-3">Secure payment processing with 256-bit encryption.</p>
+                    <p class="footer-description">Free shipping on orders over 10,000LKR</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p>&copy; 2023 Urban Threads. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p>Designed by 𝗞𝗗/𝗗𝗜𝗖𝗧/𝗢𝗧𝗛𝗠/51/60</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <p class="mt-3">
+                            <a href="#">Privacy Policy</a> | 
+                            <a href="#">Terms of Service</a> | 
+                            <a href="#">Cookie Policy</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search button functionality
+            const searchButton = document.querySelector('.btn-outline-dark.me-2');
+            searchButton.addEventListener('click', function() {
+                const searchQuery = prompt('What are you looking for?');
+                if (searchQuery) {
+                    alert(`Searching for: ${searchQuery}`);
+                }
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('customerName').value;
+                const email = document.getElementById('customerEmail').value;
+                const subject = document.getElementById('inquirySubject').value;
+                const purpose = document.getElementById('inquiryPurpose').value;
+                const message = document.getElementById('message').value;
+                
+                // Get selected contact methods
+                const contactMethods = [];
+                if (document.getElementById('contactEmail').checked) {
+                    contactMethods.push('Email');
+                }
+                if (document.getElementById('contactText').checked) {
+                    contactMethods.push('Text');
+                }
+                
+                // Display confirmation message
+                const contactMethodsText = contactMethods.length > 0 ? contactMethods.join(' and ') : 'No preferred method selected';
+                
+                alert(`Thank you for your message, ${name}!\n\nWe have received your inquiry regarding "${subject}" (Purpose: ${purpose}).\n\nWe will contact you at ${email} via ${contactMethodsText}.\n\nYour message: "${message.substring(0, 100)}${message.length > 100 ? '...' : ''}"\n\nNote: This is a demonstration. In a real application, this form would submit to a server.`);
+                
+                // Reset form after submission
+                contactForm.reset();
+            });
+            
+            // Reset button functionality
+            const resetButton = contactForm.querySelector('button[type="reset"]');
+            resetButton.addEventListener('click', function() {
+                // Uncheck all checkboxes
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
